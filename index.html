@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Website That Fights Back</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      color: white;
+      overflow: hidden;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: hotpink;
+      color: white;
+      position: absolute;
+    }
+    .shake {
+      animation: shake 0.3s infinite;
+    }
+    @keyframes shake {
+      0% { transform: translate(2px, 2px) rotate(0deg); }
+      25% { transform: translate(-2px, -3px) rotate(-1deg); }
+      50% { transform: translate(-4px, 2px) rotate(1deg); }
+      75% { transform: translate(4px, 3px) rotate(0deg); }
+      100% { transform: translate(2px, -2px) rotate(1deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>😈 The Website That Fights Back</h1>
+  <button id="evilBtn">Click Me!</button>
+
+  <script>
+    const btn = document.getElementById("evilBtn");
+
+    // Make button run away
+    btn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+
+      // Sometimes split into two
+      if (Math.random() > 0.7) {
+        const clone = btn.cloneNode(true);
+        document.body.appendChild(clone);
+        clone.style.left = `${Math.random() * (window.innerWidth - clone.offsetWidth)}px`;
+        clone.style.top = `${Math.random() * (window.innerHeight - clone.offsetHeight)}px`;
+        clone.addEventListener("mouseover", btn.onmouseover);
+        clone.addEventListener("click", btn.onclick);
+      }
+
+      // Occasionally shake the screen
+      if (Math
